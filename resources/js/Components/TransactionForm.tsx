@@ -73,6 +73,7 @@ export default function TransactionForm({ onSuccess }: { onSuccess?: () => void 
                 active
                   ? type === 'cash_in' || type === 'cash_out'
                     ? 'clay-btn bg-clay-primary text-white'
+
                     : 'clay-btn bg-clay-secondary text-white'
                   : 'text-clay-textSoft'
               }`}
