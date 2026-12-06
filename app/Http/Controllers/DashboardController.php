@@ -16,19 +16,13 @@ class DashboardController extends Controller
         $startOfMonth = now()->startOfMonth()->toDateString();
         $endOfMonth = now()->endOfMonth()->toDateString();
 
-        $todayStats = Transaction::today()
-            ->selectRaw('COUNT(*) as count, COALESCE(SUM(fee),0) as profit, COALESCE(SUM(amount),0) as volume')
+        $totalStats = Transaction::query()
+            ->selectRaw('COUNT(*) as count, COALESCE(SUM(fee), 0) as profit')
             ->first();
 
         $monthStats = Transaction::thisMonth()
             ->selectRaw('COUNT(*) as count, COALESCE(SUM(fee),0) as profit, COALESCE(SUM(amount),0) as volume')
             ->first();
-
-        $todayByType = Transaction::today()
-            ->select('type', DB::raw('COUNT(*) as count'), DB::raw('COALESCE(SUM(fee),0) as profit'), DB::raw('COALESCE(SUM(amount),0) as volume'))
-            ->groupBy('type')
-            ->get()
-            ->keyBy('type');
 
         // Last 14 days of profit, for the trend chart
         $last14Days = Transaction::betweenDates(now()->subDays(13)->toDateString(), $today)
@@ -79,20 +73,9 @@ class DashboardController extends Controller
             ->get();
 
         return Inertia::render('Dashboard', [
-            'today' => [
-                'count' => (int) $todayStats->count,
-                'profit' => (float) $todayStats->profit,
-                'volume' => (float) $todayStats->volume,
-                'cashIn' => [
-                    'count' => (int) ($todayByType->get('cash_in')->count ?? 0),
-                    'profit' => (float) ($todayByType->get('cash_in')->profit ?? 0),
-                    'volume' => (float) ($todayByType->get('cash_in')->volume ?? 0),
-                ],
-                'cashOut' => [
-                    'count' => (int) ($todayByType->get('cash_out')->count ?? 0),
-                    'profit' => (float) ($todayByType->get('cash_out')->profit ?? 0),
-                    'volume' => (float) ($todayByType->get('cash_out')->volume ?? 0),
-                ],
+            'total' => [
+                'count' => (int) $totalStats->count,
+                'profit' => (float) $totalStats->profit,
             ],
             'month' => [
                 'count' => (int) $monthStats->count,

@@ -46,7 +46,7 @@ export interface TypeBreakdown {
 }
 
 export interface DashboardProps {
-  today: TypeBreakdown & { cashIn: TypeBreakdown; cashOut: TypeBreakdown };
+  total: { count: number; profit: number };
   month: TypeBreakdown & { label: string };
   trend: { date: string; profit: number; count: number }[];
   monthlyTrend: { month: string; profit: number }[];
