@@ -93,11 +93,11 @@ export default function Dashboard({ total, month, trend, monthlyTrend, recentTra
                         t.type === 'cash_in' ? 'bg-clay-primary' : t.type === 'k_load' ? 'bg-emerald-600' : t.type === 'load' ? 'bg-sky-500' : t.type === 'debt' ? 'bg-rose-600' : 'bg-clay-secondary'
                       }`}
                     >
-                        {t.type === 'cash_in' ? '↓' : t.type === 'cash_out' ? '↑' : t.type === 'k_load' ? 'KL' : 'L'}
+                        {t.type === 'cash_in' ? '↓' : t.type === 'cash_out' ? '↑' : t.type === 'k_load' ? 'KL' : t.type === 'load' ? 'L' : 'D'}
                     </div>
                     <div>
                       <p className="text-sm font-bold">
-                        {t.type === 'cash_in' ? 'Cash In' : t.type === 'cash_out' ? 'Cash Out' : t.type === 'k_load' ? 'K-Load' : 'Load'}
+                        {t.type === 'cash_in' ? 'Cash In' : t.type === 'cash_out' ? 'Cash Out' : t.type === 'k_load' ? 'K-Load' : t.type === 'load' ? 'Load' : 'Debt'}
                         · ₱{parseFloat(t.amount).toLocaleString()}
                       </p>
                       <p className="text-xs text-clay-textFaint">
